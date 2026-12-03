@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 namespace FastEnumGenerator;
 [Generator]
 public partial class MySourceGenerator : IIncrementalGenerator
@@ -44,8 +44,10 @@ public partial class MySourceGenerator : IIncrementalGenerator
     {
         var record = context.GetRecordNode();
         var symbol = context.GetRecordSymbol(record);
-        var list = record.DescendantNodes().OfType<EnumDeclarationSyntax>();
+        var list = record.Members.OfType<EnumDeclarationSyntax>();
         MainInfo output = new();
+        output.RequiresNullHandling = symbol.AllInterfaces.Any(i => i.ToDisplayString() ==
+            "CommonBasicLibraries.AdvancedGeneralFunctionsAndProcesses.FastEnum.IFastEnumRequiresNullHandling");
         output.RecordName = record.Identifier.ValueText;
         output.NameSpaceName = symbol.ContainingNamespace.ToDisplayString();
         if (record.IsReadOnly() == false)
@@ -82,8 +84,7 @@ public partial class MySourceGenerator : IIncrementalGenerator
             var fins = item.DescendantNodes().OfType<EqualsValueClauseSyntax>().SingleOrDefault();
             if (fins is not null)
             {
-                var aa = fins.Value.ToString();
-                oldValue = int.Parse(aa);
+                oldValue = System.Convert.ToInt32(((IFieldSymbol)context.SemanticModel.GetDeclaredSymbol(item)!).ConstantValue);
             }
             string name = item.Identifier.ValueText;
 

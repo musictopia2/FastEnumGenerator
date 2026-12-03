@@ -1,4 +1,4 @@
-﻿namespace FastEnumGenerator;
+namespace FastEnumGenerator;
 internal class MainInfo
 {
     public BasicList<EnumInfo> Enums { get; set; } = new();
@@ -8,6 +8,7 @@ internal class MainInfo
     public bool NotReadOnly { get; set; }
     public string NameSpaceName { get; set; } = "";
     public EnumInfo? DefaultEnum { get; set; }
+    public bool RequiresNullHandling { get; set; }
     public bool IsColor { get; set; } //has to be smart enough to see if its a color.  has to check the first one.
     //because if the first one is color, then needs to start with none.
     //on the other hand, if i specify none, then needs to allow that as well.

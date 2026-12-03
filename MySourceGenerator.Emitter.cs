@@ -1,4 +1,4 @@
-﻿namespace FastEnumGenerator;
+namespace FastEnumGenerator;
 public partial class MySourceGenerator
 {
     private partial class Emitter
@@ -47,7 +47,7 @@ public partial class MySourceGenerator
                 }
                 Writer writes = new(info);
                 string text = writes.ProcessSingleInfo();
-                _context.AddSource($"generatedSource{info.RecordName}.g", text);
+                _context.AddSource($"generatedSource{info.NameSpaceName.Replace("<global namespace>", "Global")}.{info.RecordName}.g", text);
             }
             GlobalConverterProcesses();
         }
@@ -79,8 +79,7 @@ public partial class MySourceGenerator
                 w.WriteLine(w =>
                 {
                     w.GlobalWrite()
-                    .Write(info.NameSpaceName)
-                    .Write(".")
+                    .Write(info.NameSpaceName == "<global namespace>" ? "" : info.NameSpaceName + ".")
                     .Write(info.RecordName)
                     .Write(".ZAddConverter();");
                 });
